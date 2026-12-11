@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Каталог книг</title>
+</head>
+<body>
+    <h1>Каталог книг</h1>
+
+    <form method="get" action="/">
+        <input type="text" name="search"
+               placeholder="Название книги" value="{{ search }}">
+        <button type="submit">Найти</button>
+        <a href="/">Сбросить</a>
+    </form>
+
+    <p><a href="/add">Добавить книгу</a></p>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Автор</th>
+            <th>Действия</th>
+        </tr>
+
+        {% for book in books %}
+        <tr>
+            <td>{{ book.id }}</td>
+            <td>{{ book.title }}</td>
+            <td>{{ book.author }}</td>
+            <td>
+                <a href="/edit/{{ book.id }}">Редактировать</a>
+
+                <form action="/delete/{{ book.id }}" method="post">
+                    <button type="submit">Удалить</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="4">Книги не найдены</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

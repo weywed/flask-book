@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактирование книги</title>
+</head>
+<body>
+    <h1>Редактирование книги</h1>
+
+    <form method="post">
+        <p>
+            Название:
+            <input type="text" name="title"
+                   value="{{ book.title }}" required>
+        </p>
+
+        <p>
+            Автор:
+            <input type="text" name="author"
+                   value="{{ book.author }}" required>
+        </p>
+
+        <button type="submit">Сохранить</button>
+    </form>
+
+    <p><a href="/">Назад</a></p>
+</body>
+</html>
